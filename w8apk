@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# W8BDCR APK Agent launcher — run from anywhere.
+# Usage: w8apk audit app.apk -o report.md
+# Resolve symlinks (install.sh links this into $PREFIX/bin).
+SRC="$(readlink -f "$0" 2>/dev/null || echo "$0")"
+DIR="$(cd "$(dirname "$SRC")" && pwd)"
+export PYTHONPATH="$DIR${PYTHONPATH:+:$PYTHONPATH}"
+if [ -x "$DIR/.venv/bin/python" ]; then
+  exec "$DIR/.venv/bin/python" -m apkagent "$@"
+else
+  exec python3 -m apkagent "$@"
+fi
