@@ -12,8 +12,25 @@ if ! command -v python3 >/dev/null 2>&1; then
 fi
 
 echo "[1/3] Installing dependencies (needs internet, a few minutes)..."
-# Termux: plain pip works. Regular Linux (PEP 668): fall back to a venv.
-if ! pip install -r requirements.txt 2>/dev/null; then
+
+# Termux: pip CANNOT build cryptography/lxml here — the Rust/maturin build
+# fails, and PyPI builds don't run on Android at all. Use Termux's own
+# prebuilt packages instead, and a venv that can see them. Never
+# `pip install cryptography` on Termux — it shadows the working system build.
+is_termux=false
+case "${PREFIX:-}" in
+  *com.termux*) is_termux=true ;;
+esac
+
+if $is_termux; then
+  echo "[Termux] python-cryptography + python-lxml pkg থেকে নিচ্ছি..."
+  pkg update -y
+  pkg install -y python-cryptography python-lxml
+  rm -rf .venv
+  python3 -m venv --system-site-packages .venv
+  .venv/bin/pip install -r requirements.txt
+elif ! pip install -r requirements.txt 2>/dev/null; then
+  # Regular Linux (PEP 668): fall back to a venv.
   echo "Direct pip failed — installing into a virtualenv instead..."
   python3 -m venv .venv
   .venv/bin/pip install -r requirements.txt
