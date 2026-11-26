@@ -13,6 +13,20 @@
   <a href="#"><img src="https://img.shields.io/badge/Report-Bangla-06b6d4.svg" alt="Bangla Report" /></a>
 </p>
 
+## Quick start ⚡
+
+```bash
+[ -d W8BDCR-APK-Agent ] || git clone https://github.com/w8bdcr-official/W8BDCR-APK-Agent.git && cd W8BDCR-APK-Agent && bash install.sh
+```
+
+```bash
+w8apk audit MyApp.apk -o report.md
+```
+
+```bash
+w8apk audit MyApp.apk --no-ai -o report.md
+```
+
 ## What it does
 
 W8BDCR APK Agent is a Termux CLI agent that audits an APK and writes a
@@ -27,22 +41,6 @@ APK and it tells you, in Bangla:
 - Signing certificate info
 - A rebrand report — every place where name, package and links must change
   to rebrand the app as W8BDCR
-
-## Quick start
-
-```bash
-git clone https://github.com/w8bdcr-official/W8BDCR-APK-Agent
-cd W8BDCR-APK-Agent
-bash install.sh
-```
-
-```bash
-w8apk audit MyApp.apk -o report.md
-```
-
-```bash
-w8apk audit MyApp.apk --no-ai -o report.md
-```
 
 ## Example
 
